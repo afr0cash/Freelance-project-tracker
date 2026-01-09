@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance Project Tracker - Day 96</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <h1>Freelance Tracker</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="projects">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item" data-view="clients">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </a>
+                <a href="#" class="nav-item" data-view="time">
+                    <i class="fas fa-clock"></i>
+                    <span>Time Tracker</span>
+                </a>
+                <a href="#" class="nav-item" data-view="invoices">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Invoices</span>
+                </a>
+                <a href="#" class="nav-item" data-view="earnings">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Earnings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">Freelancer</div>
+                        <div class="profile-email">freelancer@example.com</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="page-subtitle">Track your freelance projects and earnings</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date"></span>
+                    </div>
+                    <button class="btn btn-primary" id="quick-add-btn">
+                        <i class="fas fa-plus"></i>
+                        New Project
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div class="view active" id="dashboard-view">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon active">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Active Projects</div>
+                            <div class="stat-value" id="stat-active">0</div>
+                            <div class="stat-change positive">+2 this month</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Completed</div>
+                            <div class="stat-value" id="stat-completed">0</div>
+                            <div class="stat-change positive">This month</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon earnings">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Earnings</div>
+                            <div class="stat-value" id="stat-earnings">$0</div>
+                            <div class="stat-change positive">+15% from last month</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon hours">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Hours Tracked</div>
+                            <div class="stat-value" id="stat-hours">0h</div>
+                            <div class="stat-change positive">This month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Grid -->
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>Recent Projects</h3>
+                            <button class="btn-link" onclick="tracker.showView('projects')">View All</button>
+                        </div>
+                        <div class="projects-preview" id="projects-preview">
+                            <!-- Projects will be populated -->
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>Upcoming Deadlines</h3>
+                        </div>
+                        <div class="deadlines-list" id="deadlines-list">
+                            <!-- Deadlines will be populated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Earnings Chart -->
+                <div class="overview-card">
+                    <div class="card-header">
+                        <h3>Monthly Earnings</h3>
+                    </div>
+                    <div class="earnings-chart" id="earnings-chart">
+                        <!-- Chart will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects View -->
+            <div class="view" id="projects-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Projects</h2>
+                        <div class="project-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                            <button class="filter-btn" data-filter="on-hold">On Hold</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="add-project-btn">
+                        <i class="fas fa-plus"></i>
+                        New Project
+                    </button>
+                </div>
+                <div class="projects-container">
+                    <div class="projects-grid" id="projects-grid">
+                        <!-- Projects will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clients View -->
+            <div class="view" id="clients-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Clients</h2>
+                    </div>
+                    <button class="btn btn-primary" id="add-client-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Client
+                    </button>
+                </div>
+                <div class="clients-container">
+                    <div class="clients-grid" id="clients-grid">
+                        <!-- Clients will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Tracker View -->
+            <div class="view" id="time-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Time Tracker</h2>
+                    </div>
+                </div>
+                <div class="time-tracker-container">
+                    <div class="time-tracker-card">
+                        <div class="tracker-header">
+                            <h3>Track Your Time</h3>
+                            <p>Log hours for your projects</p>
+                        </div>
+                        <form id="time-entry-form" class="time-entry-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="time-project">Project *</label>
+                                    <select id="time-project" required>
+                                        <option value="">Select a project</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="time-date">Date *</label>
+                                    <input type="date" id="time-date" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="time-hours">Hours *</label>
+                                    <input type="number" id="time-hours" step="0.25" min="0.25" required placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="time-rate">Rate ($/hour)</label>
+                                    <input type="number" id="time-rate" step="0.01" min="0" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="time-description">Description</label>
+                                <textarea id="time-description" rows="3" placeholder="What did you work on?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-save"></i>
+                                Log Time
+                            </button>
+                        </form>
+                    </div>
+                    <div class="time-entries-card">
+                        <div class="card-header">
+                            <h3>Time Entries</h3>
+                            <div class="time-filters">
+                                <select id="time-filter-project">
+                                    <option value="">All Projects</option>
+                                </select>
+                                <select id="time-filter-period">
+                                    <option value="week">This Week</option>
+                                    <option value="month" selected>This Month</option>
+                                    <option value="all">All Time</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="time-entries-list" id="time-entries-list">
+                            <!-- Time entries will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices View -->
+            <div class="view" id="invoices-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Invoices</h2>
+                        <div class="invoice-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="draft">Draft</button>
+                            <button class="filter-btn" data-filter="sent">Sent</button>
+                            <button class="filter-btn" data-filter="paid">Paid</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="create-invoice-btn">
+                        <i class="fas fa-plus"></i>
+                        Create Invoice
+                    </button>
+                </div>
+                <div class="invoices-container">
+                    <div class="invoices-list" id="invoices-list">
+                        <!-- Invoices will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings View -->
+            <div class="view" id="earnings-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Earnings</h2>
+                    </div>
+                </div>
+                <div class="earnings-container">
+                    <div class="earnings-summary">
+                        <div class="summary-card">
+                            <div class="summary-label">Total Earnings</div>
+                            <div class="summary-value" id="total-earnings">$0.00</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-label">This Month</div>
+                            <div class="summary-value" id="month-earnings">$0.00</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-label">This Year</div>
+                            <div class="summary-value" id="year-earnings">$0.00</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-label">Pending</div>
+                            <div class="summary-value" id="pending-earnings">$0.00</div>
+                        </div>
+                    </div>
+                    <div class="earnings-breakdown">
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Earnings by Project</h3>
+                            </div>
+                            <div class="earnings-by-project" id="earnings-by-project">
+                                <!-- Earnings breakdown will be populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="project-modal-title">New Project</h3>
+                <button class="modal-close" id="close-project-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="project-form">
+                    <div class="form-group">
+                        <label for="project-name">Project Name *</label>
+                        <input type="text" id="project-name" required placeholder="Enter project name">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-client">Client *</label>
+                        <select id="project-client" required>
+                            <option value="">Select a client</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="project-start">Start Date</label>
+                            <input type="date" id="project-start">
+                        </div>
+                        <div class="form-group">
+                            <label for="project-deadline">Deadline</label>
+                            <input type="date" id="project-deadline">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="project-budget">Budget ($)</label>
+                            <input type="number" id="project-budget" step="0.01" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="project-status">Status</label>
+                            <select id="project-status">
+                                <option value="active">Active</option>
+                                <option value="completed">Completed</option>
+                                <option value="on-hold">On Hold</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-description">Description</label>
+                        <textarea id="project-description" rows="4" placeholder="Project description"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-project-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-project-btn">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Modal -->
+    <div class="modal" id="client-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="client-modal-title">Add Client</h3>
+                <button class="modal-close" id="close-client-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="client-form">
+                    <div class="form-group">
+                        <label for="client-name">Client Name *</label>
+                        <input type="text" id="client-name" required placeholder="Enter client name">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-email">Email</label>
+                        <input type="email" id="client-email" placeholder="client@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Phone</label>
+                        <input type="tel" id="client-phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-company">Company</label>
+                        <input type="text" id="client-company" placeholder="Company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-address">Address</label>
+                        <textarea id="client-address" rows="3" placeholder="Client address"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-client-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-client-btn">Save Client</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div class="modal" id="invoice-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="invoice-modal-title">Create Invoice</h3>
+                <button class="modal-close" id="close-invoice-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="invoice-form">
+                    <div class="form-group">
+                        <label for="invoice-project">Project *</label>
+                        <select id="invoice-project" required>
+                            <option value="">Select a project</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="invoice-date">Invoice Date *</label>
+                            <input type="date" id="invoice-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="invoice-due">Due Date *</label>
+                            <input type="date" id="invoice-due" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoice-amount">Amount ($) *</label>
+                        <input type="number" id="invoice-amount" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="invoice-status">Status</label>
+                        <select id="invoice-status">
+                            <option value="draft">Draft</option>
+                            <option value="sent">Sent</option>
+                            <option value="paid">Paid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoice-notes">Notes</label>
+                        <textarea id="invoice-notes" rows="3" placeholder="Additional notes"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-invoice-btn">Cancel</button>
+                <button class="btn btn-primary" id="save-invoice-btn">Create Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
